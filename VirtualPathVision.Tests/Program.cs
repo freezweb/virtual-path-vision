@@ -9,7 +9,7 @@ namespace VirtualPathVision.Tests
     /// 刻意不使用 xunit：本工程的测试针对的是时序与协议行为，
     /// 用裸断言 + 明确的退出码更便于在 CI 与本地直接跑
     /// （<c>dotnet run --project VirtualPathVision.Tests</c>）。
-    /// <para>可选参数 <c>--only load|modbus|ui|localization</c> 只运行指定补充套件（供
+    /// <para>可选参数 <c>--only load|modbus|s7|ui|localization</c> 只运行指定补充套件（供
     /// <c>scripts/verify-camerabridge-load.ps1</c> 等按需调用）；不带参数时运行全部套件。</para>
     /// </remarks>
     internal static class Program
@@ -36,6 +36,8 @@ namespace VirtualPathVision.Tests
                     case "modbusloopback":
                     case "modbusloopbacktests":
                         return ModbusLoopbackTests.Run();
+                    case "s7":
+                        return S7LoopbackRunner.Run();
                     case "ui":
                     case "uismoke":
                     case "uismoketests":
@@ -46,7 +48,7 @@ namespace VirtualPathVision.Tests
                     case "localizationparitytests":
                         return LocalizationParityTests.Run();
                     default:
-                        Console.WriteLine($"Unknown --only suite '{only}'. Supported: load, modbus, ui, localization.");
+                        Console.WriteLine($"Unknown --only suite '{only}'. Supported: load, modbus, s7, ui, localization.");
                         return 2;
                 }
             }
@@ -57,7 +59,8 @@ namespace VirtualPathVision.Tests
                 | IntegrationTests.Run() | InteropTests.Run() | CloudTests.Run()
                 | CameraBridgeTests.Run() | FeasibilityTests.Run() | PlcResultBindingTests.Run() | MultiCameraTests.Run()
                 | LiveCameraBridgeTests.Run() | CameraBridgeLoadTests.Run() | ModbusLoopbackTests.Run()
-                | UiControllersTests.Run() | UiSmokeTests.Run() | LocalizationParityTests.Run();
+                | UiControllersTests.Run() | UiSmokeTests.Run() | LocalizationParityTests.Run()
+                | (Environment.GetEnvironmentVariable("RUN_S7_LOOPBACK") == "1" ? S7LoopbackRunner.Run() : 0);
         }
     }
 }
