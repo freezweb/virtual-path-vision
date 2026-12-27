@@ -64,8 +64,9 @@ recipe controller does not depend on a vendor SDK.
   to coils via configurable base addresses (`RecipeRegisterBase`, `AlarmRegisterBase`,
   `DataBlockRegisterBase`/`DataBlockRegisterStride`, `CoilBase`) through `ModbusPlcMapping`. The
   card exposes COM port, baud rate, unit ID and parity (data bits 8 / stop bits 1 defaults); the
-  base addresses remain code-level options. It has not been tested against a serial PLC or a
-  virtual COM loopback yet (no paired ports/hardware on the build machine).
+  base addresses remain code-level options. An optional Linux PTY check exercises the actual
+  serial adapter against a synthetic RTU slave, including CRC and independent memory checks.
+  Physical PLCs, RS-485 timing and Windows COM drivers remain unverified.
 - `ModbusTcpPlcClient` — NModbus TCP adapter implementing the same `IPlcClient` contract
   (`Industrial/Plc/ModbusTcpPlcClient.cs`, options `Ip`, `Port`, `UnitId`, `TimeoutMilliseconds`,
   register/coil bases). Connect and every request are bounded by `TimeoutMilliseconds`, reads/writes
@@ -82,7 +83,7 @@ Planned work:
 - Real S7-1200/1500 or PLCSIM Advanced validation for `S7PlcClient` (firmware/rack/slot,
   timeout/retry/cleanup paths, DB3+ blocks); the python-snap7 software loopback above covers only
   the client/DB1/DB2/M10 contract.
-- Modbus RTU serial loopback (com0com / hardware) for `ModbusRtuPlcClient`.
+- Physical Modbus RTU / RS-485 or Windows COM validation for `ModbusRtuPlcClient`.
 
 ## Inspection result binding (PASS / NG / RECHECK)
 
@@ -195,6 +196,11 @@ reachable through the headless test entry point (`--only s7`): Python is taken f
 explicit interpreter fails, and the normal full run only appends the check when
 `RUN_S7_LOOPBACK=1` (943 assertions unchanged).
 
+`scripts/rtu-loopback-check/` separately exercises the unmodified RTU adapter over a Linux
+PTY with a Python software slave. It checks DB1/DB2/DB3, M10 coils, reconnect and invalid
+bit offsets, request CRCs and independent slave memory. See its README for commands and
+limitations. This is not a physical RS-485 or Windows COM validation and is not run by CI.
+
 Run:
 
 ```powershell
@@ -208,5 +214,5 @@ Modbus RTU adapter + Modbus TCP adapter (`ModbusTcpPlcClient`, loopback-verified
 32-bit/batch helpers + OPC UA client security/batch/subscription APIs + Industrial-page card +
 localization + tests done (943 total assertions); S7 software loopback via python-snap7 is
 available as an optional script and `--only s7` runner entry point, while real PLC / PLCSIM
-Advanced hardware, Modbus RTU serial loopback, live secure OPC UA server, OPC UA Server and other
+Advanced hardware, physical Modbus RTU / Windows COM, live secure OPC UA server, OPC UA Server and other
 vendor PLC protocols are not yet implemented/validated.**

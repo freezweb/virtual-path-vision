@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../VirtualPathVision/Industrial/IDeviceDriver.cs" Link="IDeviceDriver.cs" />
+    <Compile Include="../../VirtualPathVision/Industrial/Plc/IPlcClient.cs" Link="IPlcClient.cs" />
+    <Compile Include="../../VirtualPathVision/Industrial/Plc/PlcModels.cs" Link="PlcModels.cs" />
+    <Compile Include="../../VirtualPathVision/Industrial/Plc/ModbusPlcMapping.cs" Link="ModbusPlcMapping.cs" />
+    <Compile Include="../../VirtualPathVision/Industrial/Plc/ModbusRtuPlcClient.cs" Link="ModbusRtuPlcClient.cs" />
+    <PackageReference Include="NModbus" Version="3.0.83" />
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+  </ItemGroup>
+</Project>
