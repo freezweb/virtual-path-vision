@@ -188,19 +188,25 @@ against a python-snap7 3.9.1 software S7 server on an ephemeral loopback port: D
 trip, DB2 8-word read, M10.0/M10.1/M10.4 bits, port/bit/pre-connect validation exceptions and
 disconnect state, with independent server-side byte checks. It needs .NET 8 plus
 `pip install -r scripts/s7-loopback-check/requirements.txt`; see
-`scripts/s7-loopback-check/README.md` for the exact commands and limitations.
+`scripts/s7-loopback-check/README.md` for the exact commands and limitations. The same check is
+reachable through the headless test entry point (`--only s7`): Python is taken from
+`S7_LOOPBACK_PYTHON` -> `.venv-s7-check` -> auto-detected `python` / `py -3` (Windows) or
+`python3` / `python`; missing Python or python-snap7 prints `S7 SKIP` and exits 0, an invalid
+explicit interpreter fails, and the normal full run only appends the check when
+`RUN_S7_LOOPBACK=1` (943 assertions unchanged).
 
 Run:
 
 ```powershell
 dotnet run --project VirtualPathVision.Tests/VirtualPathVision.Tests.csproj
 dotnet run --project VirtualPathVision.Tests -- --only modbus   # loopback suite only
+dotnet run --project VirtualPathVision.Tests -- --only s7       # optional S7 software loopback (python-snap7)
 ```
 
 Current status: **protocol layer + in-memory simulator + S7.NetPlus adapter (CPU selectable) +
 Modbus RTU adapter + Modbus TCP adapter (`ModbusTcpPlcClient`, loopback-verified) + Modbus TCP
 32-bit/batch helpers + OPC UA client security/batch/subscription APIs + Industrial-page card +
 localization + tests done (943 total assertions); S7 software loopback via python-snap7 is
-available as an optional script, while real PLC / PLCSIM Advanced hardware, Modbus RTU serial
-loopback, live secure OPC UA server, OPC UA Server and other vendor PLC protocols are not yet
-implemented/validated.**
+available as an optional script and `--only s7` runner entry point, while real PLC / PLCSIM
+Advanced hardware, Modbus RTU serial loopback, live secure OPC UA server, OPC UA Server and other
+vendor PLC protocols are not yet implemented/validated.**
