@@ -53,8 +53,12 @@ recipe controller does not depend on a vendor SDK.
   automatic handshake and NG simulation; used by tests and local demos.
 - `S7PlcClient` — S7.NetPlus (`S7netplus` 0.20.0) adapter for S7-1200/1500/300/400/200
   (CPU type selected in the Industrial card; rack/slot/port configurable). It shares the
-  same DB1/DB2/M10 map. It compiles, but has not been tested against real hardware or a
-  Snap7 simulator yet.
+  same DB1/DB2/M10 map. It compiles and is validated against a python-snap7 3.9.1 software S7
+  server by the optional `scripts/s7-loopback-check/` check (DB1 16-word round trip, DB2 8-word
+  read, M10.0/M10.1/M10.4 bits, connection / invalid-input checks and independent server-memory
+  verification over an ephemeral `127.0.0.1` port). It has not been tested against real
+  S7-1200/1500 hardware or PLCSIM Advanced yet; timeout/retry/cleanup paths and DB3+ blocks
+  remain unverified.
 - `ModbusRtuPlcClient` — NModbus RTU adapter (serial port + `System.IO.Ports`).
   It maps DB1/DB2 to holding registers, DB3+ to a shared data-block register range and M-bits
   to coils via configurable base addresses (`RecipeRegisterBase`, `AlarmRegisterBase`,
@@ -75,7 +79,9 @@ recipe controller does not depend on a vendor SDK.
 
 Planned work:
 
-- Snap7 local integration test for the existing S7 adapter.
+- Real S7-1200/1500 or PLCSIM Advanced validation for `S7PlcClient` (firmware/rack/slot,
+  timeout/retry/cleanup paths, DB3+ blocks); the python-snap7 software loopback above covers only
+  the client/DB1/DB2/M10 contract.
 - Modbus RTU serial loopback (com0com / hardware) for `ModbusRtuPlcClient`.
 
 ## Inspection result binding (PASS / NG / RECHECK)
@@ -177,6 +183,13 @@ UInt32/Int32/Float32 round-trips and order parsing) and OPC UA security configur
 `ModbusLoopbackTests.cs` (37 assertions) covers the real Modbus TCP loopback described above
 (37 + 48 + 27 + existing Modbus codec checks in the 943-assertion suite).
 
+`scripts/s7-loopback-check/` (optional, not part of the solution or CI) validates `S7PlcClient`
+against a python-snap7 3.9.1 software S7 server on an ephemeral loopback port: DB1 16-word round
+trip, DB2 8-word read, M10.0/M10.1/M10.4 bits, port/bit/pre-connect validation exceptions and
+disconnect state, with independent server-side byte checks. It needs .NET 8 plus
+`pip install -r scripts/s7-loopback-check/requirements.txt`; see
+`scripts/s7-loopback-check/README.md` for the exact commands and limitations.
+
 Run:
 
 ```powershell
@@ -187,6 +200,7 @@ dotnet run --project VirtualPathVision.Tests -- --only modbus   # loopback suite
 Current status: **protocol layer + in-memory simulator + S7.NetPlus adapter (CPU selectable) +
 Modbus RTU adapter + Modbus TCP adapter (`ModbusTcpPlcClient`, loopback-verified) + Modbus TCP
 32-bit/batch helpers + OPC UA client security/batch/subscription APIs + Industrial-page card +
-localization + tests done (943 total assertions); real PLC/Snap7 hardware, Modbus RTU serial
+localization + tests done (943 total assertions); S7 software loopback via python-snap7 is
+available as an optional script, while real PLC / PLCSIM Advanced hardware, Modbus RTU serial
 loopback, live secure OPC UA server, OPC UA Server and other vendor PLC protocols are not yet
 implemented/validated.**

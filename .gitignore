@@ -3,6 +3,9 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# Optional local Python virtualenvs for scripts/ (for example scripts/s7-loopback-check)
+.venv*/
+
 # User-specific files
 *.rsuser
 *.suo

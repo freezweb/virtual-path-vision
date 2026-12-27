@@ -31,6 +31,14 @@ upstream licences as declared in the NuGet package metadata.
 | `System.Text.Json` | 10.0.16 | MIT | [dotnet/dotnet](https://github.com/dotnet/dotnet) (Microsoft / .NET Foundation) |
 | .NET 8 runtime (self-contained release packages only) | 8.0 | MIT | [dotnet/runtime](https://github.com/dotnet/runtime) (Microsoft / .NET Foundation) |
 
+### Optional validation script dependency
+
+Not referenced by the solution and not redistributed; installed only when running `scripts/s7-loopback-check/` (see its README).
+
+| Component | Version | Licence | Upstream / authors |
+|---|---|---|---|
+| `python-snap7` | 3.9.1 | MIT | [gijzelaerr/python-snap7](https://github.com/gijzelaerr/python-snap7) (python-snap7 contributors) |
+
 ## Bundled model and assets
 
 | Asset | Licence | Attribution / notes |
