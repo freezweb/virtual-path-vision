@@ -20,3 +20,19 @@ It also checks the server-side bytes independently and stops the server in a
 `finally` block. It does not validate real PLC firmware, network timing,
 hardware access permissions or physical machine behavior. It does not test
 Modbus RTU or claim a full hardware acceptance.
+
+## Optional test-runner integration
+
+After the setup above, run the same check through the headless test entry point:
+
+```powershell
+dotnet run --project VirtualPathVision.Tests -- --only s7
+```
+
+The runner uses `.venv-s7-check` when present. Set `S7_LOOPBACK_PYTHON` to an
+explicit Python executable to select another environment. If Python or
+`python-snap7` is absent, the check reports **SKIP**; an installed but failing
+simulator or an invalid explicit executable fails the check. The normal test
+run does not start the simulator unless `RUN_S7_LOOPBACK=1` is set. CI can
+install the pinned requirements, build the S7 project as above and opt in with
+that variable or `--only s7`. No physical PLC address is accepted.

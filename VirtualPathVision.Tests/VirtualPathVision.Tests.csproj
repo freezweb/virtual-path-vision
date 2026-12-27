@@ -29,6 +29,7 @@
     <Compile Include="FeasibilityTests.cs" />
     <Compile Include="PlcResultBindingTests.cs" />
     <Compile Include="ModbusLoopbackTests.cs" />
+    <Compile Include="S7LoopbackRunner.cs" />
     <Compile Include="MultiCameraTests.cs" />
     <Compile Include="LiveCameraBridgeTests.cs" />
     <Compile Include="CameraBridgeLoadTests.cs" />
