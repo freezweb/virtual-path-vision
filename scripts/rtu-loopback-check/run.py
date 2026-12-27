@@ -2,14 +2,12 @@
 import collections
 import json
 import os
-import pty
 import select
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
-import tty
 
 
 def crc16(data):
@@ -33,6 +31,10 @@ def main():
 
 
 def run_check(executable):
+    # Imported lazily so non-Linux launches get the usage message instead of ModuleNotFoundError.
+    import pty
+    import tty
+
     master, slave = pty.openpty()
     tty.setraw(slave)
     port = os.ttyname(slave)
