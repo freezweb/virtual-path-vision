@@ -24,3 +24,12 @@ M10 coil changes, disconnect/reconnect and invalid bit offsets. It exercises
 the real serial-port and NModbus RTU paths with synthetic data. A PTY does not
 verify UART timing, electrical RS-485, real PLC acknowledgement logic, Windows
 COM drivers, or physical hardware. The check is not part of the default suite.
+
+## Optional GitHub Actions run
+
+In the Build workflow, select **Run workflow** and enable
+`run_rtu_loopback` to run the Linux PTY check. Push and pull request
+builds keep their existing behavior. The job publishes the isolated harness
+and runs the same Python slave and assertions shown above. It does not
+connect to a PLC or require secrets. A passing run covers software loopback
+only; physical timing and hardware acceptance remain separate.
